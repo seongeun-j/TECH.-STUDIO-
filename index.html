@@ -3,332 +3,744 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TECH STUDIO</title>
+    <meta name="description" content="IT 학습자와 개발자를 위한 기술 콘텐츠 제작 도구">
+    <title>TECH. STUDIO</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body data-theme="light">
 
-    <!-- 상단 헤더 -->
-    <header class="header">
+    <!-- 01. 상단 헤더 -->
+    <header class="topbar">
+
         <div class="brand">
             <h1>TECH<span>.</span> STUDIO</h1>
             <p>YOUR CREATIVE WORKSPACE</p>
         </div>
 
-        <div class="header-actions">
-            <button id="newProject">＋ 새 작업</button>
-            <button id="saveTemplate">템플릿 저장</button>
-            <button id="themeToggle" aria-label="테마 전환">☾</button>
-            <button id="downloadImage" class="primary-btn">
+        <div class="top-actions">
+            <button id="newProject" type="button">
+                + 새 작업
+            </button>
+
+            <button id="saveTemplate" type="button">
+                템플릿 저장
+            </button>
+
+            <button id="themeToggle" type="button"
+                    aria-label="테마 변경">
+                ☾
+            </button>
+
+            <button id="downloadImage" class="primary-btn" type="button">
                 ↓ 다운로드
             </button>
         </div>
+
     </header>
 
-    <!-- 메인 작업 공간 -->
+
+    <!-- 02. 메인 작업 공간 -->
     <main class="studio-layout">
 
-        <!-- 왼쪽 템플릿 패널 -->
+        <!-- 왼쪽 : 템플릿 패널 -->
         <aside class="left-panel">
 
             <section class="panel-section">
+
                 <h2>TEMPLATES</h2>
-                <p class="section-description">기본 템플릿을 선택하세요.</p>
+                <p class="section-description">
+                    기본 템플릿을 선택하세요.
+                </p>
 
                 <div class="template-grid">
 
                     <button class="template-card" data-template="study">
                         <div class="template-preview study">Aa</div>
                         <strong>STUDY</strong>
-                        <small>학습 정리</small>
+                        <span>학습 정리</span>
                     </button>
 
                     <button class="template-card" data-template="command">
                         <div class="template-preview command">&gt;_</div>
                         <strong>COMMAND</strong>
-                        <small>명령어</small>
+                        <span>명령어</span>
                     </button>
 
                     <button class="template-card" data-template="error">
-                        <div class="template-preview troubleshooting">!</div>
+                        <div class="template-preview error">!</div>
                         <strong>ERROR</strong>
-                        <small>오류 해결</small>
+                        <span>오류 해결</span>
                     </button>
 
                     <button class="template-card" data-template="project">
                         <div class="template-preview project">▣</div>
                         <strong>PROJECT</strong>
-                        <small>프로젝트</small>
+                        <span>프로젝트</span>
                     </button>
 
                     <button class="template-card" data-template="award">
-                        <div class="template-preview achievement">☆</div>
+                        <div class="template-preview award">☆</div>
                         <strong>AWARD</strong>
-                        <small>자격증 · 성과</small>
+                        <span>자격증 · 성과</span>
                     </button>
 
                     <button class="template-card" data-template="community">
                         <div class="template-preview community">☷</div>
                         <strong>COMMUNITY</strong>
-                        <small>스터디 · 공지</small>
+                        <span>스터디 · 공지</span>
                     </button>
 
                 </div>
+
             </section>
 
-            <section class="panel-section">
-                <h2>MY TEMPLATES</h2>
+            <!-- 사용자 템플릿 : 접기 및 펼치기 -->
+            <details class="editor-section">
 
-                <div id="templateList" class="template-list">
-                    <p class="empty-message">저장된 템플릿이 없습니다.</p>
+                <summary>
+                    <span>MY TEMPLATES</span>
+                    <span class="section-subtitle">내 템플릿</span>
+                </summary>
+
+                <div class="section-content">
+                    <div id="templateList"></div>
                 </div>
+
+            </details>
+
+            <!-- JSON 관리 -->
+            <section class="json-section">
 
                 <div class="json-actions">
-                    <button id="importJson">↑ JSON 가져오기</button>
-                    <button id="exportJson">↓ JSON 내보내기</button>
 
-                    <input type="file" id="jsonFile"
-                           accept=".json,application/json" hidden>
+                    <button id="importJson" type="button">
+                        ↑ JSON 가져오기
+                    </button>
+
+                    <button id="exportJson" type="button">
+                        ↓ JSON 내보내기
+                    </button>
+
+                    <input id="jsonFile"
+                        type="file"
+                        accept=".json,application/json"
+                        hidden>
+
                 </div>
+
             </section>
 
         </aside>
 
-        <!-- 중앙 미리보기 -->
+
+        <!-- 중앙 : 실시간 미리보기 -->
         <section class="workspace">
 
             <div class="workspace-header">
+
                 <h2>WORKSPACE</h2>
 
                 <div class="ratio-buttons">
+
                     <button class="ratio-btn active" data-ratio="1:1">
                         1:1
                     </button>
+
                     <button class="ratio-btn" data-ratio="4:5">
                         4:5
                     </button>
+
                     <button class="ratio-btn" data-ratio="9:16">
                         9:16
                     </button>
+
                 </div>
+
             </div>
 
-            <div class="canvas-container">
+            <div class="canvas-area">
+
                 <canvas id="previewCanvas"
                         width="1080"
                         height="1080"
-                        aria-label="이미지 합성 미리보기">
+                        aria-label="콘텐츠 실시간 미리보기">
                 </canvas>
+
             </div>
 
-            <div class="workspace-info">
+            <div class="canvas-info">
                 <span id="canvasSize">1080 × 1080 px</span>
                 <span>실시간 미리보기</span>
             </div>
 
-            <div id="statusMessage" role="status" aria-live="polite">
-                새로운 작업을 시작하세요.
+            <div id="statusMessage"
+                 role="status"
+                 aria-live="polite">
+                편집 준비가 완료되었습니다.
             </div>
 
         </section>
 
-        <!-- 오른쪽 편집 패널 -->
+
+        <!-- 오른쪽 : 편집 패널 -->
         <aside class="right-panel">
 
-            <!-- 이미지 편집 -->
-            <section class="panel-section">
-                <h2>IMAGE</h2>
+            <!-- 03. 레이어 관리 -->
+            <details class="editor-section" open>
 
-                <label for="imageUpload" class="upload-box">
-                    <span class="upload-icon">＋</span>
-                    <strong>이미지 추가</strong>
-                    <small>PNG / JPEG</small>
-                </label>
+                <summary>
+                    <span>LAYERS</span>
+                    <span class="section-subtitle">레이어 관리</span>
+                </summary>
 
-                <input type="file"
-                       id="imageUpload"
-                       accept="image/png,image/jpeg"
-                       hidden>
+                <div class="section-content">
 
-                <button id="removeImage" class="secondary-btn">
-                    이미지 제거
-                </button>
-                            <!-- 이미지 크기 조절 -->
+                    <div class="layer-actions">
+
+                        <button id="addTextBtn" type="button">
+                            + 텍스트
+                        </button>
+
+                        <button id="addTableBtn" type="button">
+                            + 표
+                        </button>
+
+                    </div>
+
+                    <div id="layerList"></div>
+
+                    <p class="help-text">
+                        편집할 요소를 선택하세요.
+                    </p>
+
+                </div>
+
+            </details>
+
+
+            <!-- 04. 텍스트 스타일 -->
+            <details class="editor-section" id="textSection" open>
+
+                <summary>
+                    <span>TEXT</span>
+                    <span class="section-subtitle">텍스트 스타일</span>
+                </summary>
+
+                <div class="section-content">
+
+                    <div class="control-group">
+
+                        <label for="textInput">문구 입력</label>
+
+                        <textarea id="textInput"
+                                  rows="3"
+                                  placeholder="제목 또는 학습 내용을 입력하세요.">What is Zero Trust?</textarea>
+
+                    </div>
+
+                    <!-- 글꼴 -->
+                    <div class="control-group">
+
+                        <label for="fontFamily">글꼴</label>
+
+                        <select id="fontFamily">
+                            <option value="sans-serif">기본 고딕체</option>
+                            <option value="Malgun Gothic">맑은 고딕</option>
+                            <option value="serif">명조체</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Consolas">Consolas · 코드</option>
+                        </select>
+
+                    </div>
+
+                    <!-- 글자 크기 -->
+                    <div class="control-group">
+
+                        <div class="control-label">
+
+                            <label for="fontSize">글자 크기</label>
+
+                            <div class="number-field">
+                                <input id="fontSizeNumber"
+                                       type="number"
+                                       min="12"
+                                       max="240"
+                                       value="48">
+                                <span>px</span>
+                            </div>
+
+                        </div>
+
+                        <input id="fontSize"
+                               type="range"
+                               min="12"
+                               max="240"
+                               value="48">
+
+                    </div>
+
+                    <!-- 글자 색상 -->
+                    <div class="control-group color-control">
+
+                        <label for="textColor">글자 색상</label>
+
+                        <input id="textColor"
+                               type="color"
+                               value="#ffffff">
+
+                    </div>
+
+                    <!-- 글자 굵기 -->
+                    <div class="control-group">
+
+                        <span class="control-label" id="weightLabel">글자 굵기</span>
+                            <div class="segmented-control" role="group" aria-labelledby="weightLabel">  
+
+                            <button type="button" data-weight="normal">
+                                보통
+                            </button>
+
+                            <button type="button"
+                                    data-weight="bold"
+                                    class="active">
+                                굵게
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 텍스트 정렬 -->
+                    <div class="control-group">
+
+                        <span class="control-label" id="alignLabel">정렬</span>
+
+                            <div class="segmented-control" role="group" aria-labelledby="alignLabel">
+
+                            <button type="button" data-align="left">
+                                왼쪽
+                            </button>
+
+                            <button type="button"
+                                    data-align="center"
+                                    class="active">
+                                가운데
+                            </button>
+
+                            <button type="button" data-align="right">
+                                오른쪽
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- 05. 표 편집 -->
+            <details class="editor-section" id="tableSection">
+
+                <summary>
+                    <span>TABLE</span>
+                    <span class="section-subtitle">표 편집</span>
+                </summary>
+
+                <div class="section-content">
+
+                    <p class="help-text" id="tableHint">
+                        표를 추가한 후 내용을 편집하세요.
+                    </p>
+
+                    <div id="tableControls" hidden>
+
+                        <div class="two-column">
+
+                            <div class="control-group">
+
+                                <label for="tableRows">행 개수</label>
+
+                                <input id="tableRows"
+                                       type="number"
+                                       min="2"
+                                       max="8"
+                                       value="3">
+
+                            </div>
+
+                            <div class="control-group">
+
+                                <label for="tableCols">열 개수</label>
+
+                                <input id="tableCols"
+                                       type="number"
+                                       min="2"
+                                       max="4"
+                                       value="2">
+
+                            </div>
+
+                        </div>
+
+                        <button id="resizeTable" type="button">
+                            행 · 열 적용
+                        </button>
+
                         <div class="control-group">
-                <div class="control-label">
-                    <label for="imageScale">이미지 크기</label>
 
-                    <div class="number-control">
-                        <input type="number"
-                            id="imageScaleNumber"
-                            min="10" max="200" value="100"
-                            aria-label="이미지 크기 직접 입력">
-                        <span>%</span>
+                            <span class="control-label" id="tableCellLabel">셀 내용 편집</span>
+                            <div id="tableCellEditor" role="group" aria-labelledby="tableCellLabel"></div>
+
+                        </div>
+
+                        <div class="control-group">
+
+                            <div class="control-label">
+
+                                <label for="tableFontSize">
+                                    글자 크기
+                                </label>
+
+                                <div class="number-field">
+
+                                    <input id="tableFontSizeNumber"
+                                           type="number"
+                                           min="12"
+                                           max="72"
+                                           value="28">
+
+                                    <span>px</span>
+
+                                </div>
+
+                            </div>
+
+                            <input id="tableFontSize"
+                                   type="range"
+                                   min="12"
+                                   max="72"
+                                   value="28">
+
+                        </div>
+
+                        <div class="control-group color-control">
+
+                            <label for="tableTextColor">
+                                글자 색상
+                            </label>
+
+                            <input id="tableTextColor"
+                                   type="color"
+                                   value="#ffffff">
+
+                        </div>
+
+                        <div class="control-group color-control">
+
+                            <label for="tableHeaderColor">
+                                제목 행 색상
+                            </label>
+
+                            <input id="tableHeaderColor"
+                                   type="color"
+                                   value="#2563eb">
+
+                        </div>
+
+                        <div class="control-group color-control">
+
+                            <label for="tableBodyColor">
+                                셀 배경 색상
+                            </label>
+
+                            <input id="tableBodyColor"
+                                   type="color"
+                                   value="#1e293b">
+
+                        </div>
+
+                        <div class="control-group color-control">
+
+                            <label for="tableBorderColor">
+                                테두리 색상
+                            </label>
+
+                            <input id="tableBorderColor"
+                                   type="color"
+                                   value="#94a3b8">
+
+                        </div>
+
+                        <div class="control-group">
+
+                            <div class="control-label">
+
+                                <label for="tableScale">표 크기</label>
+
+                                <div class="number-field">
+
+                                    <input id="tableScaleNumber"
+                                           type="number"
+                                           min="30"
+                                           max="100"
+                                           value="85">
+
+                                    <span>%</span>
+
+                                </div>
+
+                            </div>
+
+                            <input id="tableScale"
+                                   type="range"
+                                   min="30"
+                                   max="100"
+                                   value="85">
+
+                        </div>
+
                     </div>
 
-                    <span id="imageScaleValue" hidden>100%</span>
                 </div>
 
-                <input type="range" id="imageScale"
-                    min="10" max="200" value="100">
-            </div>
+            </details>
 
-            <div class="control-group">
-            <div class="control-label">
-                <label for="imageX">이미지 가로 위치</label>
 
-                <div class="number-control">
-                    <input type="number"
-                        id="imageXNumber"
-                        min="0" max="100" value="50"
-                        aria-label="이미지 가로 위치 직접 입력">
-                    <span>%</span>
-                </div>
+            <!-- 06. 선택 요소 위치 -->
+            <details class="editor-section" id="positionSection">
 
-                <span id="imageXValue" hidden>50%</span>
-            </div>
+                <summary>
+                    <span>POSITION</span>
+                    <span class="section-subtitle">요소 위치</span>
+                </summary>
 
-            <input type="range"
-                id="imageX"
-                min="0" max="100" value="50">
-        </div>
+                <div class="section-content">
 
-            <!-- 이미지 세로 위치 -->
-            <div class="control-group">
-            <div class="control-label">
-                <label for="imageY">이미지 세로 위치</label>
+                    <div class="control-group">
 
-                <div class="number-control">
-                    <input type="number"
-                        id="imageYNumber"
-                        min="0" max="100" value="50"
-                        aria-label="이미지 세로 위치 직접 입력">
-                    <span>%</span>
-                </div>
+                        <div class="control-label">
 
-                <span id="imageYValue" hidden>50%</span>
-            </div>
+                            <label for="textX">가로 위치</label>
 
-            <input type="range"
-                id="imageY"
-                min="0" max="100" value="50">
-        </div>
+                            <div class="number-field">
 
-            <!-- 이미지 설정 초기화 -->
-            <button type="button" id="resetImage">
-                이미지 설정 초기화
-            </button>
-            </section>
+                                <input id="textXNumber"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       value="50">
 
-            <!-- 텍스트 편집 -->
-            <section class="panel-section">
-               <div class="text-section-header">
-                    <h2>TEXT</h2>
+                                <span>%</span>
 
-                    <button id="addTextBtn" type="button">
-                        + 텍스트 추가
+                            </div>
+
+                        </div>
+
+                        <input id="textX"
+                               type="range"
+                               min="0"
+                               max="100"
+                               value="50">
+
+                    </div>
+
+                    <div class="control-group">
+
+                        <div class="control-label">
+
+                            <label for="textY">세로 위치</label>
+
+                            <div class="number-field">
+
+                                <input id="textYNumber"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       value="50">
+
+                                <span>%</span>
+
+                            </div>
+
+                        </div>
+
+                        <input id="textY"
+                               type="range"
+                               min="0"
+                               max="100"
+                               value="50">
+
+                    </div>
+
+                    <button id="resetPosition" type="button">
+                        위치 초기화
                     </button>
+
                 </div>
 
-                <!-- 텍스트 목록 -->
-                <div id="textLayerList" class="text-layer-list"></div>
+            </details>
 
-                <label for="textInput">문구 입력</label>
-                <textarea id="textInput"
-                          rows="4"
-                          placeholder="문구를 입력하세요.">What is Zero Trust?</textarea>
 
-                <div class="control-group">
-                    <div class="control-label">
-                        <label for="fontSize">글자 크기</label>
+            <!-- 07. 이미지 편집 -->
+            <details class="editor-section" id="imageSection">
 
-                        <div class="number-control">
-                            <input type="number"
-                                id="fontSizeNumber"
-                                min="12" max="160" value="48"
-                                aria-label="글자 크기 직접 입력">
-                            <span>px</span>
+                <summary>
+                    <span>IMAGE</span>
+                    <span class="section-subtitle">이미지 편집</span>
+                </summary>
+
+                <div class="section-content">
+
+                    <label class="upload-box" for="imageUpload">
+
+                        <span class="upload-icon">+</span>
+                        <strong>이미지 추가</strong>
+                        <small>PNG / JPEG · 최대 10MB</small>
+
+                    </label>
+
+                    <input id="imageUpload"
+                           type="file"
+                           accept="image/png,image/jpeg"
+                           hidden>
+
+                    <button id="removeImage" type="button">
+                        이미지 제거
+                    </button>
+
+                    <div class="control-group">
+
+                        <div class="control-label">
+
+                            <label for="imageScale">이미지 크기</label>
+
+                            <div class="number-field">
+
+                                <input id="imageScaleNumber"
+                                       type="number"
+                                       min="10"
+                                       max="200"
+                                       value="100">
+
+                                <span>%</span>
+
+                            </div>
+
                         </div>
 
-                        <span id="fontSizeValue" hidden>48 px</span>
+                        <input id="imageScale"
+                               type="range"
+                               min="10"
+                               max="200"
+                               value="100">
+
                     </div>
 
-                    <input type="range"
-                        id="fontSize"
-                        min="12" max="160" value="48">
-                </div>
+                    <div class="control-group">
 
-                <div class="color-control">
-                    <label for="textColor">글자 색상</label>
-                    <input type="color"
-                           id="textColor"
-                           value="#ffffff">
-                </div>
+                        <div class="control-label">
 
-                <div class="control-group">
-                    <div class="control-label">
-                        <label for="textX">가로 위치</label>
+                            <label for="imageX">이미지 가로 위치</label>
 
-                        <div class="number-control">
-                            <input type="number"
-                                id="textXNumber"
-                                min="0" max="100" value="50"
-                                aria-label="글자 가로 위치 직접 입력">
-                            <span>%</span>
+                            <div class="number-field">
+
+                                <input id="imageXNumber"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       value="50">
+
+                                <span>%</span>
+
+                            </div>
+
                         </div>
 
-                        <span id="textXValue" hidden>50%</span>
+                        <input id="imageX"
+                               type="range"
+                               min="0"
+                               max="100"
+                               value="50">
+
                     </div>
 
-                    <input type="range"
-                        id="textX"
-                        min="0" max="100" value="50">
-                </div>
+                    <div class="control-group">
 
-                <div class="control-group">
-                    <div class="control-label">
-                        <label for="textY">세로 위치</label>
+                        <div class="control-label">
 
-                        <div class="number-control">
-                            <input type="number"
-                                id="textYNumber"
-                                min="0" max="100" value="50"
-                                aria-label="글자 세로 위치 직접 입력">
-                            <span>%</span>
+                            <label for="imageY">이미지 세로 위치</label>
+
+                            <div class="number-field">
+
+                                <input id="imageYNumber"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       value="50">
+
+                                <span>%</span>
+
+                            </div>
+
                         </div>
 
-                        <span id="textYValue" hidden>50%</span>
+                        <input id="imageY"
+                               type="range"
+                               min="0"
+                               max="100"
+                               value="50">
+
                     </div>
 
-                    <input type="range"
-                        id="textY"
-                        min="0" max="100" value="50">
+                    <button id="resetImageTransform" type="button">
+                        이미지 설정 초기화
+                    </button>
+
                 </div>
 
-            </section>
+            </details>
 
-            <!-- 배경 편집 -->
-            <section class="panel-section">
-                <h2>BACKGROUND</h2>
 
-                <div class="color-control">
-                    <label for="backgroundColor">배경 색상</label>
-                    <input type="color"
-                           id="backgroundColor"
-                           value="#162b46">
+            <!-- 08. 배경 설정 -->
+            <details class="editor-section">
+
+                <summary>
+                    <span>BACKGROUND</span>
+                    <span class="section-subtitle">배경 설정</span>
+                </summary>
+
+                <div class="section-content">
+
+                    <div class="control-group color-control">
+
+                        <label for="backgroundColor">배경 색상</label>
+
+                        <input id="backgroundColor"
+                               type="color"
+                               value="#15283f">
+
+                    </div>
+
                 </div>
-            </section>
+
+            </details>
 
         </aside>
 
     </main>
 
-    <!-- 하단 정보 -->
+
+    <!-- 09. 하단 푸터 -->
     <footer class="footer">
-        <span>● Local Workspace</span>
-        <span>TECH STUDIO · v1.0</span>
+
+        <span class="workspace-status">● Local Workspace</span>
+
+        <span>TECH. STUDIO · v2.0</span>
+
     </footer>
 
 </body>
