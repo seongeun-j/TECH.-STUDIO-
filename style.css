@@ -1,0 +1,893 @@
+/* ========================================
+   01. LIGHT & DARK THEME
+======================================== */
+
+:root {
+    --background: #f8fafc;
+    --panel: #ffffff;
+    --surface: #f1f5f9;
+    --workspace: #e9eef5;
+
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #dbeafe;
+
+    --success: #059669;
+    --danger: #dc2626;
+
+    --radius: 10px;
+}
+
+body[data-theme="dark"] {
+    --background: #0b1120;
+    --panel: #111827;
+    --surface: #1e293b;
+    --workspace: #080e1a;
+
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: #172554;
+
+    --success: #2dd4bf;
+    --danger: #f87171;
+}
+
+
+/* ========================================
+   02. RESET & COMMON
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Pretendard", "Segoe UI",
+                 "Malgun Gothic", sans-serif;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--panel);
+    color: var(--text);
+    padding: 9px 13px;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+    background: var(--surface);
+    border-color: var(--primary);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.upload-box:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+h2 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+small {
+    color: var(--muted);
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: var(--primary-hover);
+}
+
+.secondary-btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   03. HEADER
+======================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    min-height: 76px;
+    padding: 14px 24px;
+
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.brand h1 span {
+    color: var(--primary);
+}
+
+.brand p {
+    margin-top: 4px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#themeToggle {
+    width: 40px;
+    font-size: 18px;
+    padding: 5px;
+}
+
+
+/* ========================================
+   04. MAIN LAYOUT
+======================================== */
+
+.studio-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr) 400px;
+    min-height: 0;
+}
+
+.left-panel,
+.right-panel {
+    min-width: 0;
+    padding: 14px;
+    background: var(--panel);
+}
+
+.left-panel {
+    border-right: 1px solid var(--border);
+}
+
+.right-panel {
+    border-left: 1px solid var(--border);
+}
+
+.panel-section {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.panel-section h2 {
+    margin-bottom: 12px;
+    color: var(--muted);
+}
+
+.section-description {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+
+/* ========================================
+   05. TEMPLATE CARDS
+======================================== */
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.template-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+
+    padding: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.template-card:hover,
+.template-card.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.template-card strong {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+}
+
+.template-card small {
+    font-size: 11px;
+}
+
+.template-preview {
+    width: 100%;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 6px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.study {
+    background: #1e40af;
+    color: #ffffff;
+}
+
+.command {
+    background: #142d26;
+    color: #6ee7b7;
+}
+
+.troubleshooting {
+    background: #48252c;
+    color: #fca5a5;
+}
+
+.project {
+    background: #352957;
+    color: #c4b5fd;
+}
+
+.achievement {
+    background: #3d3522;
+    color: #fde68a;
+}
+
+.community {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+
+/* ========================================
+   06. MY TEMPLATES & JSON
+======================================== */
+
+.template-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.empty-message {
+    padding: 20px 8px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+.json-actions {
+    display: grid;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.json-actions button {
+    width: 100%;
+    font-size: 12px;
+    text-align: left;
+}
+
+
+/* ========================================
+   07. WORKSPACE & CANVAS
+======================================== */
+
+.workspace {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--workspace);
+}
+
+.workspace-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.workspace-header h2 {
+    color: var(--muted);
+}
+
+.ratio-buttons {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+}
+
+.ratio-btn {
+    min-width: 48px;
+    padding: 6px 10px;
+    border-color: transparent;
+    font-size: 12px;
+}
+
+.ratio-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.canvas-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px;
+}
+
+#previewCanvas {
+    display: block;
+
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(55vh, 560px);
+
+    background: #162b46;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.workspace-info {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#statusMessage {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#statusMessage.success {
+    color: var(--success);
+}
+
+#statusMessage.error {
+    color: var(--danger);
+}
+
+
+/* ========================================
+   08. IMAGE UPLOAD
+======================================== */
+
+.upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+
+    min-height: 70px;
+    padding: 8px;
+
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.upload-box:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.upload-icon {
+    font-size: 24px;
+    color: var(--primary);
+}
+
+.upload-box strong {
+    font-size: 13px;
+}
+
+
+/* ========================================
+   09. TEXT CONTROLS
+======================================== */
+
+.right-panel label {
+    font-size: 13px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 60px;
+    height: 60px;
+
+    margin-top: 5px;
+    padding: 8px;
+
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    resize: none;
+    overflow-y: auto;
+}
+
+textarea::placeholder {
+    color: var(--muted);
+}
+
+.control-group {
+    margin-top: 8px;
+}
+
+.control-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 3px;
+}
+
+.control-label span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+input[type="range"] {
+    display: block;
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.color-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 12px;
+}
+
+input[type="color"] {
+    width: 44px;
+    height: 30px;
+    padding: 2px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    cursor: pointer;
+}
+
+
+/* ========================================
+   10. FOOTER
+======================================== */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 10px 24px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer span:first-child {
+    color: var(--success);
+}
+
+
+/* ========================================
+   11. RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .studio-layout {
+        grid-template-columns: 210px minmax(0, 1fr) 240px;
+    }
+
+    .left-panel,
+    .right-panel {
+        padding: 14px;
+    }
+
+    .workspace {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .header {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .studio-layout {
+        grid-template-columns: minmax(0, 1fr) 240px;
+    }
+
+    .left-panel {
+        grid-column: 1 / -1;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .template-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .json-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .studio-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .template-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    .header-actions button {
+        font-size: 12px;
+    }
+
+    .workspace {
+        min-height: 380px;
+    }
+
+    .right-panel {
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+    #previewCanvas {
+        max-height: 420px;
+    }
+
+    .footer {
+        padding: 12px 16px;
+    }
+}
+
+/* 사용자 템플릿 목록 */
+
+.user-template-item {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+/* 사용자 템플릿 수정 및 삭제 버튼 */
+
+.user-template-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.user-template-row .user-template-item {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.template-edit-btn,
+.template-delete-btn {
+    flex-shrink: 0;
+    width: 32px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.template-edit-btn {
+    color: #2563eb;
+}
+
+.template-delete-btn {
+    color: #ef4444;
+}
+
+.template-edit-btn:hover {
+    background: rgba(37, 99, 235, 0.12);
+}
+
+.template-delete-btn:hover {
+    background: rgba(239, 68, 68, 0.12);
+}
+
+/* 숫자 직접 입력 */
+
+.number-control {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.number-control input {
+    width: 54px;
+    height: 26px;
+    padding: 3px 5px;
+
+    text-align: center;
+    font-size: 12px;
+
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.number-control input:focus {
+    outline: 1px solid var(--primary);
+    border-color: var(--primary);
+}
+
+.number-control input::-webkit-inner-spin-button,
+.number-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.number-control input {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* ==============================
+   MULTIPLE TEXT LAYERS
+============================== */
+
+.text-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.text-section-header h2 {
+    margin: 0;
+}
+
+#addTextBtn {
+    padding: 5px 9px;
+    font-size: 12px;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.text-layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.text-layer-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+}
+
+.text-layer-item.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.text-layer-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    cursor: pointer;
+}
+
+.text-layer-delete {
+    color: #ef4444;
+    padding: 3px 7px;
+    cursor: pointer;
+}
+
+/* 텍스트 편집 영역 높이 최적화 */
+@media (min-width: 1100px) {
+
+    .right-panel {
+        padding: 12px;
+    }
+
+    .right-panel .panel-section {
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+    }
+
+    .right-panel .control-group {
+        margin-top: 6px;
+    }
+
+    .right-panel .control-label {
+        margin-bottom: 3px;
+    }
+
+    .right-panel .upload-box {
+        min-height: 75px;
+        padding: 8px;
+    }
+
+    .right-panel textarea {
+        height: 48px;
+        min-height: 48px;
+        resize: none;
+    }
+
+    .text-section-header {
+        margin-bottom: 5px;
+    }
+
+    .text-layer-list {
+        max-height: 76px;
+        overflow-y: auto;
+        margin-bottom: 6px;
+    }
+
+    .text-layer-list:empty {
+        display: none;
+    }
+}
+
+@media (min-width: 1100px) and (max-width: 1400px) {
+    .studio-layout {
+        grid-template-columns: 260px minmax(0, 1fr) 320px;
+    }
+}
+
+/* ========================================
+   PC - 편집 패널 독립 스크롤
+======================================== */
+
+@media (min-width: 1100px) {
+
+    .studio-layout {
+        min-height: 0;
+        overflow: hidden;
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .left-panel,
+    .right-panel {
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+    }
+
+}

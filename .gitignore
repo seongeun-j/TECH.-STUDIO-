@@ -1,0 +1,21 @@
+# 환경 변수 및 비밀값
+.env
+.env.*
+*.pem
+*.key
+
+# 운영체제 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code 설정
+.vscode/
+
+# 비공개 자료
+private/
+docs/private/
+
+# 로그 및 임시 파일
+*.log
+*.tmp
