@@ -1327,7 +1327,7 @@ $("imageUpload").addEventListener("change", event => {
             return;
         }
 
-        if (state.image && file.type === "image/png") {
+        if (state.image) {
 
             state.imageScale = 100;
             state.imageX = 50;
