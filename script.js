@@ -1327,6 +1327,13 @@ $("imageUpload").addEventListener("change", event => {
             return;
         }
 
+        if (state.image && file.type === "image/png") {
+
+            state.imageScale = 100;
+            state.imageX = 50;
+            state.imageY = 50;
+        }
+
         state.image = image;
 
         refreshEditor();
